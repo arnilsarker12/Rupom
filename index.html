@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RUPOM ❤ SPORSHYO</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #ff4e50, #1fddff, #ff6a00, #00f260);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* Gradient Animation */
+@keyframes gradientMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Particle Hearts */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+/* Main Card */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+    box-shadow:0 10px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease;
+}
+
+h1{
+    font-size:50px;
+    color:#fff;
+    margin-bottom:30px;
+    animation: glow 2s infinite alternate;
+}
+
+.btn{
+    padding:15px 40px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    color:#fff;
+    transition:0.3s;
+}
+
+.rupom{ background:#ff416c; }
+.sporshyo{ background:#00c6ff; }
+
+.btn:hover{
+    transform:scale(1.15);
+    box-shadow:0 0 25px white;
+}
+
+/* Pages */
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    opacity:0;
+    pointer-events:none;
+    transition:1s;
+}
+
+.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* Typing text */
+.typing{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* Back button */
+.back{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* Animations */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #fff;}
+    to{text-shadow:0 0 30px #fff;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- HOME -->
+<div class="container" id="home">
+    <h1>RUPOM ❤ SPORSHYO</h1>
+    <button class="btn rupom" onclick="openPage('rupom')">Rupom</button>
+    <button class="btn sporshyo" onclick="openPage('sporshyo')">Sporshyo</button>
+</div>
+
+<!-- RUPOM PAGE -->
+<div class="page" id="rupom">
+    <div class="typing" id="typingText"></div>
+    <p>তুমি আমার জীবনের সবচেয়ে সুন্দর notification ❤️</p>
+    <p>তোমাকে দেখলে মনে হয় পৃথিবীটা একটু বেশি সুন্দর 😍</p>
+    <button class="back" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- SPORSHYO PAGE -->
+<div class="page" id="sporshyo">
+    <h2>✨ Only For You ✨</h2>
+    <p>💖 You are my forever 💖</p>
+    <p>🌙 My peace, my chaos, my everything 🌙</p>
+    <button class="back" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- MUSIC -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* PAGE SWITCH */
+function openPage(id){
+    document.getElementById("home").style.display="none";
+    document.getElementById(id).classList.add("active");
+    startTyping();
+}
+
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.getElementById("rupom").classList.remove("active");
+    document.getElementById("sporshyo").classList.remove("active");
+}
+
+/* TYPING EFFECT */
+let text = "💖 Bangla Pickup Lines 💖";
+let i = 0;
+
+function startTyping(){
+    let el = document.getElementById("typingText");
+    el.innerHTML="";
+    i=0;
+    let speed = 50;
+
+    function type(){
+        if(i < text.length){
+            el.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+
+/* PARTICLE HEARTS */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+
+for(let i=0;i<50;i++){
+    hearts.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height,
+        size: Math.random()*5+2,
+        speed: Math.random()*1+0.5
+    });
+}
+
+function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="rgba(255,255,255,0.7)";
+
+    hearts.forEach(h=>{
+        ctx.beginPath();
+        ctx.arc(h.x,h.y,h.size,0,Math.PI*2);
+        ctx.fill();
+
+        h.y -= h.speed;
+        if(h.y<0) h.y=canvas.height;
+    });
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
+<div id="lockScreen">
+    <h2>🔐 Enter Password</h2>
+    <input type="password" id="passInput" placeholder="Password">
+    <button onclick="checkPass()">Enter 💖</button>
+</div>
+
+<style>
+#lockScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+#passInput{
+    padding:10px;
+    margin:10px;
+    border-radius:10px;
+    border:none;
+}
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+
+<script>
+function checkPass(){
+    let pass = document.getElementById("passInput").value;
+
+    if(pass === "rupom123"){
+        document.getElementById("lockScreen").style.display="none";
+    } else {
+        alert("Wrong password 💔");
+    }
+}
+</script>
